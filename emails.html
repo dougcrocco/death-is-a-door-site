@@ -38,6 +38,12 @@
   .frame{background:#1b1915;border:1px solid #2a2722;height:760px;overflow:hidden}
   .frame iframe{width:100%;height:100%;border:0;display:block;background:#1b1915}
   .sent{color:#7fa39b}
+  .sendrow{display:flex;gap:8px;margin-top:14px;align-items:stretch}
+  .sendrow input,.sendrow button{height:44px;box-sizing:border-box;margin:0}
+  .sendrow input{flex:1;min-width:0;background:#1f1c19;border:1px solid #3a3530;color:#f0eadd;padding:10px 12px;font:15px 'EB Garamond',Georgia,serif;border-radius:0}
+  .sendrow button{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:0;background:#e9e3d6;color:#141210;cursor:pointer}
+  .sendrow button[disabled]{opacity:.6;cursor:default}
+  .sendnote{margin-top:8px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#8f887c;min-height:14px}
 </style>
 </head>
 <body><div class="wrap">
@@ -67,6 +73,9 @@
           <dt>Status</dt><dd style="font-size:15px">Ready · goes out Wednesday morning</dd>
         </dl>
         <a class="btn" href="email/show-update.html" target="_blank" rel="noopener">Open full email ↗</a>
+        <div class="mono" style="margin-top:22px">Send a preview</div>
+        <div class="sendrow"><input type="email" placeholder="name@email.com" data-file="email/show-update.html" data-label="Show update"><button type="button">Send</button></div>
+        <div class="sendnote"></div>
       </div>
       <div class="frame"><iframe src="email/show-update.html" title="Walk the show with the director" loading="lazy"></iframe></div>
     </div>
@@ -83,11 +92,37 @@
           <dt>Status</dt><dd style="font-size:15px">Draft · goes out Thursday, Dec 17</dd>
         </dl>
         <a class="btn" href="email/closing-reminder.html" target="_blank" rel="noopener">Open full email ↗</a>
+        <div class="mono" style="margin-top:22px">Send a preview</div>
+        <div class="sendrow"><input type="email" placeholder="name@email.com" data-file="email/closing-reminder.html" data-label="Closing party reminder"><button type="button">Send</button></div>
+        <div class="sendnote"></div>
       </div>
       <div class="frame"><iframe src="email/closing-reminder.html" title="Closing party" loading="lazy"></iframe></div>
     </div>
   </div>
-  <p class="status">Buttons in the previews work, but RSVP and booking links won't be tied to a reader's email the way they are in the real send.</p>
+  <p class="status">Buttons in the previews work, but RSVP and booking links won't be tied to a reader's email the way they are in the real send. "Send a preview" emails a link to the full email (gallery@, Sienna and Doug are copied).</p>
 </div>
+<script src="mail.js"></script>
+<script>
+(function(){
+  var LIVE='https://dougcrocco.github.io/death-is-a-door-site/';
+  document.querySelectorAll('.sendrow').forEach(function(row){
+    var inp=row.querySelector('input'),btn=row.querySelector('button'),note=row.nextElementSibling;
+    function say(t,c){note.textContent=t;note.style.color=c||'#8f887c';}
+    function send(){
+      var to=inp.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return say('Enter a valid email address.','#e0614f');
+      var card=row.closest('.card'),subj=card.querySelector('.meta dd').textContent,when=card.querySelector('.when').textContent;
+      var url=LIVE+inp.dataset.file,label=inp.dataset.label;
+      var subject='Preview: '+label+' · Death Is a Door';
+      var body='Hi,\n\nHere is a preview of the '+label.toLowerCase()+' email for Death Is a Door, exactly as subscribers will see it:\n\n'+url+'\n\nSubject line: '+subj+'\n'+when+'\n\nBest,\nCC Jasper';
+      if(!window.diadSendMail){window.open('mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body));return say('Opened in your email — send it from there.');}
+      btn.disabled=true;btn.textContent='Sending…';
+      window.diadSendMail({to:to,subject:subject,body:body}).then(function(){say('Sent to '+to+' ✓','#5fb075');inp.value='';})
+      .catch(function(){window.open('mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body));say('Couldn’t send directly — opened in your email instead.','#c9a24a');})
+      .then(function(){btn.disabled=false;btn.textContent='Send';});
+    }
+    btn.addEventListener('click',send);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+  });
+})();
+</script>
 <script src="nav.js?v=37"></script>
 </body></html>
