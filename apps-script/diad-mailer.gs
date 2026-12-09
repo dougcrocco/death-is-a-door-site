@@ -35,7 +35,7 @@ function doPost(e) {
     if (d.secret !== SECRET) return out({ ok: false, error: 'not allowed' });
     var res = { ok: true };
     if (d.action === 'signup') {
-      res.saved = saveSignup(d);
+      try { res.saved = saveSignup(d); } catch (se) { res.saved = { ok: false, error: String(se) }; }
       if (!res.saved.ok) res.ok = false;
     }
     if (d.to) {
@@ -86,6 +86,13 @@ function saveSignup(d) {
     if (j && j.ok === false) return { ok: false, error: 'store: ' + (j.error || 'rejected') };
     return { ok: true, count: L.length };
   } finally { lock.releaseLock(); }
+}
+
+// Run this once from the editor (pick "authorize" in the function menu, click Run)
+// to grant the permissions the mailer needs.
+function authorize() {
+  UrlFetchApp.fetch(SYNC_URL, { muteHttpExceptions: true });
+  Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
 function doGet() { return out({ ok: true, service: 'DIAD mailer', signups: !!TEAM_PASS }); }
