@@ -7,7 +7,7 @@
     document.querySelectorAll('[data-price-slot]').forEach(function(el){
       var v=el.getAttribute('data-price-slot');
       if(!open[el.getAttribute('data-price-key')]){el.innerHTML='<button type="button" data-see-price style="'+mono+'background:none;border:1px solid #6d675c;color:#e9e3d6;padding:7px 12px;cursor:pointer;">See price</button>';return;}
-      if(v==='Sold'){el.innerHTML='<span style="'+mono+'color:#e9e3d6;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0392b;margin-right:8px;vertical-align:1px;"></span>Sold</span>';return;}
+      if(v==='Sold'){el.innerHTML='<span style="'+mono+'color:#e9e3d6;">Sold</span>';return;}
       var inq=v==='On request';
       el.innerHTML='<span style="'+mono+'color:#f0eadd;letter-spacing:0.08em;">'+v+'</span>'+(inq?' <a href="mailto:gallery@ccjasper.nyc?subject=Price%20inquiry%20%E2%80%94%20Death%20Is%20a%20Door" style="'+mono+'color:#7fa39b;margin-left:10px;text-decoration:none;">Inquire&nbsp;→</a>':' <span style="'+mono+'color:#8f887c;margin-left:10px;letter-spacing:0.06em;text-transform:none;">plus tax</span> <a href="mailto:gallery@ccjasper.nyc?subject=Inquiry%20%E2%80%94%20Death%20Is%20a%20Door" style="'+mono+'color:#7fa39b;margin-left:10px;text-decoration:none;">Inquire&nbsp;→</a>');
     });
