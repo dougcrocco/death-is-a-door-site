@@ -58,15 +58,12 @@ f.onsubmit=function(ev){ev.preventDefault();
  var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),g=+document.getElementById('g').value,r=document.getElementById('r').value,w=(function(){var d=document.getElementById('wd').value,t=document.getElementById('wt').value,ds='';if(d){var x=new Date(d+'T12:00:00');ds=x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}return [ds,t].filter(Boolean).join(' · ');})(),now=Date.now();
  if(!n||!e){m.textContent='Please add your name and email.';return;}
  b.disabled=true;b.textContent='Sending…';m.textContent='';
- fetch(URL+'?t='+now).then(function(r){return r.json();}).then(function(all){
-  var v=all&&all[KEY]&&all[KEY].value,L=Array.isArray(v)?v:[];
-  L=L.filter(function(x){return (x.email||'').toLowerCase()!==e.toLowerCase();});
-  L.push({at:now,name:n,email:e,guests:g,role:r,when:w,status:'Requested'});
-  return fetch(URL,{method:'POST',keepalive:true,body:JSON.stringify({key:KEY,value:L,by:n+' (RSVP)',page:'rsvp',log:[{ts:now,action:'Walkthrough request',text:n+' · '+r+' · '+(w||'any time')+' · '+e}]})});
- }).then(function(){
-  try{fetch('https://script.google.com/macros/s/AKfycbxieASx9AcejGrBr4KMOoNoOsMdiUU3kO6JmpLCURSalvIxWQbUW6zfTy9oWZqv_KAk/exec',{method:'POST',keepalive:true,body:JSON.stringify({secret:'ccj-diad-mail-2026',to:'gallery@ccjasper.nyc',subject:'Walkthrough request: '+n+(r?' ('+r+')':''),body:'New private walkthrough request for Death Is a Door.\n\nName: '+n+'\nEmail: '+e+'\nVisiting as: '+(r||'(not given)')+'\nPreferred day/time: '+(w||'any time')+'\nGroup size: '+g+'\n\nReply to '+e+' to confirm a time.\nAll requests: https://dougcrocco.github.io/death-is-a-door-site/rsvps.html'})}).catch(function(){});}catch(_){}
+ fetch('https://script.google.com/macros/s/AKfycbxieASx9AcejGrBr4KMOoNoOsMdiUU3kO6JmpLCURSalvIxWQbUW6zfTy9oWZqv_KAk/exec',{method:'POST',body:JSON.stringify({secret:'ccj-diad-mail-2026',action:'signup',key:'didad-walkthrough-requests',entry:{name:n,email:e,guests:g,role:r,when:w},to:'gallery@ccjasper.nyc',replyTo:e,subject:'Walkthrough request: '+n+(r?' ('+r+')':''),body:'New private walkthrough request for Death Is a Door.\n\nName: '+n+'\nEmail: '+e+'\nVisiting as: '+(r||'(not given)')+'\nPreferred day/time: '+(w||'any time')+'\nGroup size: '+g+'\n\nReply to this email to answer '+n.split(' ')[0]+' directly.\nAll requests: https://dougcrocco.github.io/death-is-a-door-site/rsvps.html'})})
+ .then(function(r){return r.json().catch(function(){return {};});})
+ .then(function(j){
+  if(j&&j.ok===false&&!(j.mailed&&j.mailed.ok)&&!(j.saved&&j.saved.ok))throw new Error(j.error||'failed');
   document.getElementById('app').innerHTML='<div style="display:flex;flex-direction:column;gap:14px"><h1>Request received</h1><p>Thank you, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'. We’ll email you shortly to confirm a time for your walkthrough.</p></div>';
- }).catch(function(){b.disabled=false;b.textContent='Request a walkthrough';m.innerHTML='Couldn’t send — please email <a href="mailto:gallery@ccjasper.nyc?subject=Private%20walkthrough">gallery@ccjasper.nyc</a>.';});
+ }).catch(function(){b.disabled=false;b.textContent='Request a walkthrough';m.innerHTML='Couldn’t send — please email <a href="mailto:gallery@ccjasper.nyc">gallery@ccjasper.nyc</a>.';});
 };
 })();
 </script></body></html>
