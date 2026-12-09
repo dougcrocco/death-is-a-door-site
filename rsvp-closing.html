@@ -27,8 +27,8 @@ button[disabled]{opacity:.5;cursor:default}
 <figure style="margin:0"><img src="art/rsvp-closing-cocktails.jpg" alt="Two cocktails on the bar" style="display:block;width:100%;height:auto;background:#1f1c19"><figcaption style="margin-top:6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;color:#8f887c">See you at Fig.&nbsp;19</figcaption></figure>
 <div id="app">
 <div style="display:flex;flex-direction:column;gap:14px">
-<h1>Closing party<br>5–9 pm</h1>
-<p>Sunday, December 20 — the last day of <i>Death Is a Door</i>. The gallery opens at 12 pm; the closing party runs 5–9 pm at Fig. 19, 131 Chrystie Street. Let us know you’re coming.</p>
+<h1>Closing party<br>6–9 pm</h1>
+<p>Sunday, December 20 — the last day of <i>Death Is a Door</i>. The gallery opens at 12 pm; the closing party runs 6–9 pm at Fig. 19, 131 Chrystie Street. Let us know you’re coming.</p>
 </div>
 <form id="f" style="margin-top:22px">
 <label>Name<input id="n" autocomplete="name" required></label>
@@ -56,7 +56,7 @@ f.onsubmit=function(ev){ev.preventDefault();
   L.push({at:now,name:n,email:e,guests:g,status:'Requested'});
   return fetch(URL,{method:'POST',keepalive:true,body:JSON.stringify({key:KEY,value:L,by:n+' (RSVP)',page:'rsvp',log:[{ts:now,action:'Closing party RSVP',text:n+' · '+e+' · '+(g>1?'+1':'solo')}]})});
  }).then(function(){
-  document.getElementById('app').innerHTML='<div style="display:flex;flex-direction:column;gap:14px"><h1>See you there</h1><p>Thank you, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'. You’re on the list for the closing party — Sunday, December 20, 5–9 pm at Fig. 19, 131 Chrystie Street.</p></div>';
+  document.getElementById('app').innerHTML='<div style="display:flex;flex-direction:column;gap:14px"><h1>See you there</h1><p>Thank you, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'. You’re on the list for the closing party — Sunday, December 20, 6–9 pm at Fig. 19, 131 Chrystie Street.</p></div>';
  }).catch(function(){b.disabled=false;b.textContent='RSVP';m.innerHTML='Couldn’t send — please email <a href="mailto:gallery@ccjasper.nyc?subject=Closing%20party%20RSVP">gallery@ccjasper.nyc</a>.';});
 };
 })();
