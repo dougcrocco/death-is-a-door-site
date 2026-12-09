@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emails · Death Is a Door</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=EB+Garamond&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#0d0c0b;color:#e9e3d6;-webkit-font-smoothing:antialiased}
+  body{font-family:'EB Garamond',Georgia,serif;padding:40px 16px 80px;box-sizing:border-box}
+  .wrap{max-width:1100px;margin:0 auto}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7fa39b}
+  a{color:#7fa39b;text-decoration:none} a:hover{color:#e9e3d6}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1;margin:14px 0 8px}
+  .lede{color:#8f887c;font-size:17px;margin:0 0 32px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .card{background:#16150f;border:1px solid #2a2722;padding:22px 22px 18px;min-width:0}
+  .card h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:30px;line-height:1.05;margin:8px 0 4px}
+  .when{color:#8f887c;font-size:15px}
+  .count{display:flex;gap:18px;margin:16px 0 14px;padding:12px 0;border-top:1px solid #2a2722;border-bottom:1px solid #2a2722}
+  .count b{display:block;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:38px;line-height:1;color:#f0eadd}
+  .count span{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8f887c}
+  ol{list-style:none;margin:0;padding:0}
+  li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #22201b}
+  li .n{font-size:18px;color:#f0eadd}
+  li .g{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:#7fa39b;align-self:center}
+  li .e{grid-column:1/-1;font-family:'Space Mono',monospace;font-size:11.5px;color:#8f887c;word-break:break-all}
+  .empty{color:#6d675c;font-style:italic;padding:10px 0}
+  button{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer;border:1px solid #6d675c;background:transparent;color:#e9e3d6;margin-top:14px}
+  button:hover{border-color:#7fa39b;color:#7fa39b}
+  .status{margin:28px 0 0;font-family:'Space Mono',monospace;font-size:11px;color:#6d675c}
+
+  .em{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:22px;align-items:start}
+  @media (max-width:820px){.em{grid-template-columns:1fr}}
+  .meta dt{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8f887c;margin-top:14px}
+  .meta dd{margin:4px 0 0;font-size:17px;color:#f0eadd;line-height:1.35}
+  .btn{display:inline-block;margin-top:18px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid #6d675c;color:#e9e3d6}
+  .btn:hover{border-color:#7fa39b;color:#7fa39b}
+  .frame{background:#1b1915;border:1px solid #2a2722;height:760px;overflow:hidden}
+  .frame iframe{width:100%;height:100%;border:0;display:block;background:#1b1915}
+  .sent{color:#7fa39b}
+</style>
+</head>
+<body><div class="wrap">
+  <div data-topbar="" style="margin:0 0 28px;"><nav data-tabs="" style="display:flex;flex-wrap:wrap;max-width:100%;gap:1px;background:#3a3630;border:1px solid #3a3630;font-family:'Space Mono',monospace;font-size:clamp(9.5px,0.8vw,10.5px);letter-spacing:clamp(0.04em,0.25vw,0.12em);text-transform:uppercase;box-sizing:border-box;">
+    <a href="desk.html" style="flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;background:#e9e3d6;color:#0d0c0b;" style-hover="background:#7fa39b;">← Desk</a>
+    <a href="book.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Catalog</a>
+    <a href="agreements/checklist.html" data-ag="checklist.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Checklist</a>
+    <a href="agreements/index.html" data-ag="index.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Consignments</a>
+    <a href="events.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Events</a>
+    <a href="offer-sheets.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Offers</a>
+    <a href="press.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Press kit</a>
+    <a href="press-tracker.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Outreach</a>
+    <a href="agreements/shipping.html" data-ag="shipping.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Shipping</a>
+    <a href="install-plan.html#walkthrough" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Walkthrough</a></nav></div>
+  <div class="mono" data-crumb><a href="desk.html">⌂ Desk</a> · Death Is a Door · Emails</div>
+    <h1>Emails</h1>
+  <p class="lede">The emails going out to the Big Pictures LA list, exactly as people will see them. Scroll inside each preview, or open it full size.</p>
+  <div class="card" style="margin-bottom:24px">
+    <div class="em">
+      <div>
+        <div class="mono">Email 1 · Show update</div>
+        <h2>Walk the show with the director</h2>
+        <div class="when">Sending Wednesday, December 9 · 10:30 am ET</div>
+        <dl class="meta">
+          <dt>Subject</dt><dd>Walk Death Is a Door with the director before it closes</dd>
+          <dt>Inbox preview</dt><dd style="font-size:15px;color:#b7af9f">Closing party Dec 20 at Fig. 19, a forthcoming catalogue, news from the artists and photos from the talks.</dd>
+          <dt>Status</dt><dd style="font-size:15px">Ready · goes out Wednesday morning</dd>
+        </dl>
+        <a class="btn" href="email/show-update.html" target="_blank" rel="noopener">Open full email ↗</a>
+      </div>
+      <div class="frame"><iframe src="email/show-update.html" title="Walk the show with the director" loading="lazy"></iframe></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:24px">
+    <div class="em">
+      <div>
+        <div class="mono">Email 2 · Reminder</div>
+        <h2>Closing party</h2>
+        <div class="when">Sending Thursday, December 17</div>
+        <dl class="meta">
+          <dt>Subject</dt><dd>This Sunday: closing party at Fig. 19</dd>
+          <dt>Inbox preview</dt><dd style="font-size:15px;color:#b7af9f">Last day of Death Is a Door — gallery from 12 pm, party 5–9 pm.</dd>
+          <dt>Status</dt><dd style="font-size:15px">Draft · goes out Thursday, Dec 17</dd>
+        </dl>
+        <a class="btn" href="email/closing-reminder.html" target="_blank" rel="noopener">Open full email ↗</a>
+      </div>
+      <div class="frame"><iframe src="email/closing-reminder.html" title="Closing party" loading="lazy"></iframe></div>
+    </div>
+  </div>
+  <p class="status">Buttons in the previews work, but RSVP and booking links won't be tied to a reader's email the way they are in the real send.</p>
+</div>
+<script src="nav.js?v=37"></script>
+</body></html>
