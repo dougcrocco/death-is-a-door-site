@@ -14,6 +14,8 @@ p{margin:0;font-size:18px;line-height:1.5;color:#b7af9f}
 form{display:flex;flex-direction:column;gap:14px;border-top:1px solid #3a3530;padding-top:20px}
 label{display:flex;flex-direction:column;gap:6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8f887c}
 input,select{font-family:'EB Garamond',serif;font-size:19px;padding:11px 12px;background:#1f1c19;color:#f0eadd;border:1px solid #3a3530;border-radius:0}
+input,select{box-sizing:border-box;height:48px}
+input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none;font-size:17px;padding:8px 10px}
 input:focus,select:focus{outline:none;border-color:#7fa39b}
 button{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:bold;padding:15px 22px;border:none;cursor:pointer;background:#e9e3d6;color:#141210;margin-top:6px}
 button:hover{background:#7fa39b}
@@ -34,7 +36,10 @@ button[disabled]{opacity:.5;cursor:default}
 <label>Name<input id="n" autocomplete="name" required></label>
 <label>Email<input id="e" type="email" autocomplete="email" required></label>
 <label>Visiting as (optional)<select id="r"><option value="">—</option><option>Collector</option><option>Museum / curator</option><option>Art advisor / consultant</option><option>Press</option><option>Artist</option><option>Art enthusiast</option><option>Educator</option><option>Other</option></select></label>
-<label>Preferred day &amp; time<input id="w" placeholder="e.g. Fri Dec 11, afternoon"></label>
+<div style="display:flex;gap:10px">
+<label style="flex:1.3">Preferred day<input id="wd" type="date" min="2026-12-09" max="2026-12-20"></label>
+<label style="flex:1">Time<select id="wt"><option value="">Any time</option><option>12–2 pm</option><option>2–4 pm</option><option>4–6 pm</option><option>Before noon</option><option>After 6 pm</option></select></label>
+</div>
 <label>Guests<select id="g"><option value="1">Just me</option><option value="2">Me + 1</option><option value="3">Group of 3+</option></select></label>
 <button id="b" type="submit">Request a walkthrough</button>
 <div class="msg" id="m"></div>
@@ -47,9 +52,10 @@ button[disabled]{opacity:.5;cursor:default}
 var URL='https://script.google.com/macros/s/AKfycbxFcWwhdD7p_ik8z8d4CxQK38QbWZ8na921Riq3deBbDcswPMJPL_MFHpkR5TZmkV6hPg/exec',KEY='didad-walkthrough-requests';
 var q=new URLSearchParams(location.search),pe=(q.get('e')||'').trim();
 if(pe&&pe.indexOf('{')<0)document.getElementById('e').value=pe;
+(function(){var el=document.getElementById('wd'),t=new Date(),iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(iso>el.min&&iso<=el.max)el.min=iso;el.addEventListener('click',function(){try{el.showPicker()}catch(_){}});})();
 var f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
 f.onsubmit=function(ev){ev.preventDefault();
- var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),g=+document.getElementById('g').value,r=document.getElementById('r').value,w=document.getElementById('w').value.trim(),now=Date.now();
+ var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),g=+document.getElementById('g').value,r=document.getElementById('r').value,w=(function(){var d=document.getElementById('wd').value,t=document.getElementById('wt').value,ds='';if(d){var x=new Date(d+'T12:00:00');ds=x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}return [ds,t].filter(Boolean).join(' · ');})(),now=Date.now();
  if(!n||!e){m.textContent='Please add your name and email.';return;}
  b.disabled=true;b.textContent='Sending…';m.textContent='';
  fetch(URL+'?t='+now).then(function(r){return r.json();}).then(function(all){
