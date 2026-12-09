@@ -53,9 +53,9 @@ f.onsubmit=function(ev){ev.preventDefault();
  fetch('https://script.google.com/macros/s/AKfycbxieASx9AcejGrBr4KMOoNoOsMdiUU3kO6JmpLCURSalvIxWQbUW6zfTy9oWZqv_KAk/exec',{method:'POST',body:JSON.stringify({secret:'ccj-diad-mail-2026',action:'signup',key:'didad-closing-rsvp',entry:{name:n,email:e,guests:g},to:'gallery@ccjasper.nyc',replyTo:e,subject:'Closing party RSVP: '+n+(g>1?' +1':''),body:'New RSVP for the Death Is a Door closing party (Sun Dec 20, 6–9 pm, Fig. 19).\n\nName: '+n+'\nEmail: '+e+'\nGuests: '+(g>1?'+1':'just them')+'\n\nAll RSVPs: https://dougcrocco.github.io/death-is-a-door-site/rsvps.html'})})
  .then(function(r){return r.json().catch(function(){return {};});})
  .then(function(j){
-  if(j&&j.ok===false&&!(j.mailed&&j.mailed.ok)&&!(j.saved&&j.saved.ok))throw new Error(j.error||'failed');
+  if(j&&j.ok===false&&!(j.mailed&&j.mailed.ok)&&!(j.saved&&j.saved.ok))throw new Error((j.error||'')+' '+(j.saved&&j.saved.error||'')+' '+(j.mailed&&j.mailed.error||''));
   document.getElementById('app').innerHTML='<div style="display:flex;flex-direction:column;gap:14px"><h1>See you there</h1><p>Thank you, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'. You’re on the list for the closing party — Sunday, December 20, 6–9 pm at Fig. 19, 131 Chrystie Street.</p></div>';
- }).catch(function(){b.disabled=false;b.textContent='RSVP';m.innerHTML='Couldn’t send — please email <a href="mailto:gallery@ccjasper.nyc">gallery@ccjasper.nyc</a>.';});
+ }).catch(function(err){b.disabled=false;b.textContent='RSVP';m.innerHTML='Couldn’t send — please email <a href="mailto:gallery@ccjasper.nyc">gallery@ccjasper.nyc</a>.<br><span style="opacity:.55;font-size:10px">'+String(err&&err.message||err).replace(/[<>&]/g,'').slice(0,160)+'</span>';});
 };
 })();
 </script></body></html>
