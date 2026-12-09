@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In the Gallery · Death Is a Door</title>
+<meta name="description" content="Photos and moments from Death Is a Door at CC Jasper: opening night, artist talks, a scent gathering and what's still to come.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0c0b;--panel:#141210;--ink:#e9e3d6;--hi:#f0eadd;--mut:#9a9184;--line:#2a2722;--teal:#7fa39b}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:var(--ink)}
+  .mono{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,5vw,48px)}
+  header.top{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+  header.top a{color:var(--teal);text-decoration:none}
+  nav.jump{display:flex;gap:18px;flex-wrap:wrap}
+  nav.jump a{color:var(--mut)}nav.jump a:hover{color:var(--ink)}
+  .hero{padding:clamp(48px,9vw,110px) 0 clamp(24px,4vw,48px)}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,8vw,92px);line-height:.98;margin:14px 0 18px;color:var(--hi)}
+  .hero p{max-width:58ch;color:var(--mut);margin:0}
+  section.ev{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+  .ev-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(20px,5vw,64px);align-items:start;margin-bottom:28px}
+  .ev-head .num{color:var(--teal)}
+  .ev-head h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:10px 0 0;color:var(--hi)}
+  .ev-head p{margin:0;color:#c4bcae}
+  .ev-head p+p{margin-top:12px}
+  .grid{display:grid;gap:10px}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-feature{grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:clamp(260px,34vw,420px)}
+  .g-feature figure,.g-feature figure a{height:100%}
+  .g-feature img{aspect-ratio:auto!important}
+  figure{margin:0}
+  figure a{display:block;background:var(--panel);overflow:hidden}
+  figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  figure a:hover img{transform:scale(1.025)}
+  .tall img{aspect-ratio:4/5}
+  .wide img{aspect-ratio:16/11;max-height:620px}
+  figcaption{margin-top:8px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#7d766b}
+  .links{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 22px}
+  .links a{text-decoration:none;color:var(--ink)}
+  .links a:hover{color:var(--teal)}
+  .btn{display:inline-block;border:1px solid var(--ink);padding:12px 22px;text-decoration:none;color:var(--ink)}
+  .btn.solid{background:var(--ink);color:var(--bg)}
+  .btn:hover{border-color:var(--teal);color:var(--teal)}.btn.solid:hover{background:var(--teal);color:var(--bg)}
+  .soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .card{background:var(--panel);padding:26px 24px 28px;border:1px solid var(--line)}
+  .card h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;line-height:1.1;margin:10px 0 10px;color:var(--hi)}
+  .card p{margin:0 0 18px;color:#c4bcae}
+  footer{border-top:1px solid var(--line);padding:40px 0 64px;color:var(--mut)}
+  footer p{margin:0 0 6px}
+  @media (max-width:760px){
+    .ev-head{grid-template-columns:minmax(0,1fr)}
+    .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .g-feature figure:first-child{grid-column:1/-1}
+    .soon{grid-template-columns:minmax(0,1fr)}
+    nav.jump{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mono" href="index.html">← Death Is a Door</a>
+  <nav class="jump mono" aria-label="Sections">
+    <a href="#opening">Opening</a><a href="#saturday">Nov 14</a><a href="#conversation">Nov 21</a><a href="#coming-up">Coming up</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="mono" style="color:var(--teal)">CC Jasper · On view through December 20</div>
+    <h1>In the gallery</h1>
+    <p>Moments from <i>Death Is a Door</i> — the opening, the talks and gatherings, and what's still ahead before the show closes.</p>
+  </div>
+
+  <section class="ev" id="opening">
+    <div class="ev-head">
+      <div><div class="mono num">I · Thursday, November 12</div><h2>Opening night</h2></div>
+      <div><p>The exhibition opened at CC Jasper, 131 Chrystie Street, and carried on through the secret door into the after-party at Fig. 19.</p></div>
+    </div>
+    <div class="grid g4">
+      <figure class="tall"><a href="art/gallery-opening-stars.jpg"><img src="art/gallery-opening-stars.jpg" alt="Guests in conversation in front of Benjamin Cowan's star painting" loading="lazy"></a></figure>
+      <figure class="tall"><a href="art/gallery-opening-crowd.jpg"><img src="art/gallery-opening-crowd.jpg" alt="The opening night crowd in the gallery" loading="lazy"></a></figure>
+      <figure class="tall"><a href="art/gallery-opening-rings.jpg"><img src="art/gallery-opening-rings.jpg" alt="A guest's skull rings and rosary" loading="lazy"></a></figure>
+      <figure class="tall"><a href="art/gallery-opening-night.jpg"><img src="art/gallery-opening-night.jpg" alt="The group outside Fig. 19" loading="lazy"></a></figure>
+    </div>
+    <figcaption>First two photos: Roxanne Wolanczyk</figcaption>
+  </section>
+
+  <section class="ev" id="saturday">
+    <div class="ev-head">
+      <div><div class="mono num">II · Saturday, November 14</div><h2>A talk and an olfactory gathering</h2></div>
+      <div>
+        <p><i>Some Cultural Symbols &amp; Combinatorics</i> — a talk with <a href="index.html#6">Caco Peguero (aka unitedfutures)</a>, whose moving-image work <i>The Isle of the Dead 2026</i> is in the exhibition. Congratulations to Caco — the work has since been acquired by a New York collector.</p>
+        <p><i>Olfactory Gathering</i> with <a href="index.html#17">Megan Lindeman</a> — Silverlake Scent Club came to New York for a gathering around <i>New eNightened Era, Coming Soon</i>, exploring the work's accompanying scent among the paintings in the show.</p>
+      </div>
+    </div>
+    <div class="grid g-feature">
+      <figure class="tall"><a href="art/gallery-unitedfutures-talk.jpg"><img src="art/gallery-unitedfutures-talk.jpg" alt="Caco Peguero's talk, The Isle of the Dead 2026 on screen" loading="lazy"></a></figure>
+      <figure class="tall"><a href="art/gallery-lindeman-scent-club-2.jpg"><img src="art/gallery-lindeman-scent-club-2.jpg" alt="Megan Lindeman speaking in the gallery" loading="lazy"></a></figure>
+      <figure class="tall"><a href="art/gallery-lindeman-scent-club-1.jpg"><img src="art/gallery-lindeman-scent-club-1.jpg" alt="Megan Lindeman presenting her work" loading="lazy"></a></figure>
+    </div>
+  </section>
+
+  <section class="ev" id="conversation">
+    <div class="ev-head">
+      <div><div class="mono num">III · Saturday, November 21</div><h2>Artist conversation</h2></div>
+      <div><p><a href="index.html#8">Ben Cowan</a> and <a href="index.html#9">Meredith Sellers</a> began with their works in <i>Death Is a Door</i> and discussed their practices and the questions that emerge from bringing their paintings into dialogue. Congratulations to Meredith, recipient of a 2026 Pollock-Krasner Foundation grant.</p></div>
+    </div>
+    <div class="grid">
+      <figure class="wide"><a href="art/gallery-cowan-sellers-talk.jpg"><img src="art/gallery-cowan-sellers-talk.jpg" alt="Ben Cowan and Meredith Sellers with Hans Memling's The Last Judgement on screen" loading="lazy"></a></figure>
+    </div>
+  </section>
+
+  <section class="ev" id="coming-up">
+    <div class="ev-head">
+      <div><div class="mono num">Still to come</div><h2>Before the door closes</h2></div>
+      <div><p>The exhibition is on view Thursday–Sunday, 12–6 pm, or by appointment, through December 20.</p></div>
+    </div>
+    <div class="soon">
+      <div class="card">
+        <div class="mono num" style="color:var(--teal)">IV · Tuesday, December 15 · 6–7:30 pm</div>
+        <h3>A field trip with Here to Honor</h3>
+        <p><a href="https://heretohonor.com">Here to Honor</a>, a New York social enterprise that builds community around end-of-life learning, brings its members to the gallery for a guided tour of <i>Death Is a Door</i>, with wine and snacks. All are welcome.</p>
+        <a class="btn" href="https://events.humanitix.com/death-is-a-door-exhibit-tour">Reserve a spot</a>
+      </div>
+      <div class="card">
+        <div class="mono num" style="color:var(--teal)">V · Sunday, December 20</div>
+        <h3>Closing day &amp; party</h3>
+        <p>Last chance to see the exhibition — unless it's extended by popular demand. The gallery opens at 12 pm, and the closing party runs 5–9 pm at Fig. 19.</p>
+        <a class="btn solid" href="rsvp-closing.html">RSVP for the party</a>
+      </div>
+    </div>
+    <div class="links mono">
+      <a href="walkthrough.html">Book a private walkthrough →</a>
+      <a href="index.html">See the exhibition →</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p class="mono" style="color:var(--teal)">Death Is a Door</p>
+  <p>Curated by Doug Crocco. A collaboration between Big Pictures LA and CC Jasper.</p>
+  <p>CC Jasper · 131 Chrystie Street, New York, NY 10002 · gallery@ccjasper.nyc</p>
+</div></footer>
+
+</body>
+</html>

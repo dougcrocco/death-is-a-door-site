@@ -31,7 +31,18 @@
 </style>
 </head>
 <body><div class="wrap">
-  <div class="mono"><a href="desk.html">⌂ Desk</a> · Death Is a Door · Events</div>
+  <div data-topbar="" style="margin:0 0 28px;"><nav data-tabs="" style="display:flex;flex-wrap:wrap;max-width:100%;gap:1px;background:#3a3630;border:1px solid #3a3630;font-family:'Space Mono',monospace;font-size:clamp(9.5px,0.8vw,10.5px);letter-spacing:clamp(0.04em,0.25vw,0.12em);text-transform:uppercase;box-sizing:border-box;">
+    <a href="desk.html" style="flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;background:#e9e3d6;color:#0d0c0b;" style-hover="background:#7fa39b;">← Desk</a>
+    <a href="book.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Catalog</a>
+    <a href="agreements/checklist.html" data-ag="checklist.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Checklist</a>
+    <a href="agreements/index.html" data-ag="index.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Consignments</a>
+    <a href="events.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Events</a>
+    <a href="offer-sheets.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Offers</a>
+    <a href="press.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Press kit</a>
+    <a href="press-tracker.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Outreach</a>
+    <a href="agreements/shipping.html" data-ag="shipping.html" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Shipping</a>
+    <a href="install-plan.html#walkthrough" style="background:#0d0c0b;color:#c4bcae;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px clamp(6px,0.9vw,14px);text-decoration:none;white-space:nowrap;" style-hover="background:#16150f;color:#7fa39b;">Walkthrough</a></nav></div>
+  <div class="mono" data-crumb><a href="desk.html">⌂ Desk</a> · Death Is a Door · Events</div>
   <h1>RSVPs</h1>
   <p class="lede">Everyone who has responded through the email RSVP buttons. Updates when you reload.</p>
   <div class="cols">
@@ -47,6 +58,22 @@
       <div class="mono">Event</div>
       <h2>Silverlake Scent Club</h2>
       <div class="when">Saturday, November 14 · 2–3 pm · with Megan Lindeman</div>
+      <div class="count"><div><b data-people>–</b><span>People</span></div><div><b data-replies>–</b><span>Replies</span></div></div>
+      <ol data-list><li class="empty">Loading…</li></ol>
+      <button type="button" data-copy>Copy emails</button>
+    </div>
+    <div class="card" data-ev="didad-closing-rsvp">
+      <div class="mono">Closing</div>
+      <h2>Closing party</h2>
+      <div class="when">Sunday, December 20 · 5–9 pm · Fig. 19</div>
+      <div class="count"><div><b data-people>–</b><span>People</span></div><div><b data-replies>–</b><span>Replies</span></div></div>
+      <ol data-list><li class="empty">Loading…</li></ol>
+      <button type="button" data-copy>Copy emails</button>
+    </div>
+    <div class="card" data-ev="didad-walkthrough-requests">
+      <div class="mono">Walkthroughs</div>
+      <h2>Walkthrough requests</h2>
+      <div class="when">Private walkthroughs with Sienna · through Dec 20</div>
       <div class="count"><div><b data-people>–</b><span>People</span></div><div><b data-replies>–</b><span>Replies</span></div></div>
       <ol data-list><li class="empty">Loading…</li></ol>
       <button type="button" data-copy>Copy emails</button>
@@ -67,7 +94,7 @@
       card.querySelector('[data-replies]').textContent = L.length;
       card.querySelector('[data-list]').innerHTML = L.length ? L.map(function (x) {
         var d = x.at ? new Date(x.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-        return '<li><span class="n">' + esc(x.name) + '</span><span class="g">' + ((+x.guests || 1) > 1 ? '+1' : 'Solo') + (d ? ' · ' + esc(d) : '') + '</span><span class="e">' + esc(x.email) + '</span></li>';
+        return '<li><span class="n">' + esc(x.name) + '</span><span class="g">' + ((+x.guests || 1) > 2 ? 'Group' : (+x.guests || 1) > 1 ? '+1' : 'Solo') + (d ? ' · ' + esc(d) : '') + '</span><span class="e">' + esc(x.email) + (x.role ? ' · ' + esc(x.role) : '') + (x.when ? ' · ' + esc(x.when) : '') + '</span></li>';
       }).join('') : '<li class="empty">No RSVPs yet.</li>';
       card.querySelector('[data-copy]').onclick = function () {
         var t = L.map(function (x) { return x.email; }).filter(Boolean).join(', '), b = this;
@@ -86,5 +113,5 @@
     });
 })();
 </script>
-<script src="nav.js?v=35"></script>
+<script src="nav.js?v=36"></script>
 </body></html>
