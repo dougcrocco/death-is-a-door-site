@@ -40,7 +40,7 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - **The flip-through** — private Claude artifact for paging through the book like a real book:
   https://claude.ai/artifact/JK6kFvFWGcoMkfKKpLaDTc (slug 8c32493b-749d-42f3-916a-bde8d19074ef).
   Built from page JPEGs (pages/p01–p68.jpg; set N in index.html) rendered from book.html. Whenever the book changes, re-render the pages and republish it.
-- Listen page QR (art/book-qr-talks-stone.png, carved-stone style; regenerate with error correction Q and scan-test if the URL changes) → in-the-gallery.html: put the talk YouTube/podcast links + More Light there when ready, so the printed book never goes stale.
+- Listen page QR (art/book-qr-talks-plaque.png: framed memorial tablet, dot modules, carved LISTEN; built by a script — regenerate with error correction Q and scan-test with ZXing/WeChat if the URL changes) → in-the-gallery.html: put the talk YouTube/podcast links + More Light there when ready, so the printed book never goes stale.
 - Book is 68 pp; keep the total a multiple of 4 and spreads on even/odd pairs (renumber with folios after any insert).
 - Photographer's originals (CC JASPER####.jpg, ~8000px) live on Doug's Mac in ~/Desktop/resize (pull via the device bridge, never via chat uploads — chat shrinks to 2576px). Web masters (≤4000px) in art/install-pro/ (cc####.jpg = rooms, work-*.jpg = cropped works). For print export, swap back to the originals.
 - L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg); a pro shot exists (CC JASPER1341) — ask before using.
