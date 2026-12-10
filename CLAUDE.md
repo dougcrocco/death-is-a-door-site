@@ -40,4 +40,6 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - **The flip-through** — private Claude artifact for paging through the book like a real book:
   https://claude.ai/artifact/JK6kFvFWGcoMkfKKpLaDTc (slug 8c32493b-749d-42f3-916a-bde8d19074ef).
   Built from page JPEGs (pages/p01–p64.jpg; set N in index.html) rendered from book.html. Whenever the book changes, re-render the pages and republish it.
+- Listen page QR (art/book-qr-talks.png) → in-the-gallery.html: put the talk YouTube/podcast links + More Light there when ready, so the printed book never goes stale.
+- Book is 64 pp; keep the total a multiple of 4 and spreads on even/odd pairs (renumber with folios after any insert).
 - Still needed: high-res images from artists, epigraph author, colophon blanks ([photographer], [designer], [printer], edition), print bleed + wraparound cover.
