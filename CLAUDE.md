@@ -1,0 +1,36 @@
+# Death Is a Door — working notes for Claude
+
+Group exhibition curated by Doug Crocco · Big Pictures LA × CC Jasper, 131 Chrystie St, NYC.
+Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccjasper.nyc.
+
+## What's what (names Doug uses)
+- **The site** — public show site: https://dougcrocco.github.io/death-is-a-door-site/ (index.html, a paged React/x-dc doc; pages flip with arrows).
+- **The real pages / team pages** — workroom pages behind a team password (desk.html, rsvps.html, emails.html, contacts.html, offer-sheets.html, agreements/…). Hub: team.html.
+- **The Team Preview** — a private Claude artifact copy of all team pages, read-only, no sign-in:
+  https://claude.ai/artifact/7BCmYAJes16yLwxy8uQYCH (slug 32038599-a84c-44f7-bc27-f0f1c6895da2).
+  Built from this repo + `preview-shim.js` (fakes sign-in, serves `didad-snapshot.json`, blocks all writes/sends).
+  Whenever a team page changes, republish it there too. "Refresh the Team Preview" = re-fetch the shared store snapshot and republish.
+  Doug can't type in the built-in browser pane, so use the Team Preview or screenshots to show team-page changes.
+
+## How things work
+- Hosting: GitHub Pages from `main`. Push = live in ~1–2 min (users may need Cmd+Shift+R).
+- Shared data store: Apps Script web app (SYNC_URL in sync.js). Writes need the team password; never put the password in this repo (it's public).
+- Mailer: Apps Script "DIAD mailer" (apps-script/diad-mailer.gs, URL in mail.js). Sends offer sheets/press/preview emails, CCs s@, gallery@, doug@allart.la.
+  Also saves public sign-ups (action:'signup') — rsvp-closing.html and walkthrough.html post there. TEAM_PASS lives only in the deployed Apps Script.
+- Prices on the site: prices.js adds a per-work "See price" button (each revealed individually). Keep in sync with price-list.html.
+- Commits: author dougcrocco; add the Claude co-author/session trailer.
+
+## Emails (Brevo)
+- Walkthrough/show update (sent Dec 9) and Closing party reminder (send Thu Dec 17). Team copies: email/show-update.html, email/closing-reminder.html; team page emails.html.
+- Email images live at email/art/ on the site; Brevo HTML uses absolute URLs to them.
+- Reminder still needs: real YouTube + podcast links for the three talks (#YOUTUBE-… / #PODCAST-… placeholders) and Doug's More Light episode link.
+
+## Decisions / preferences to respect
+- Closing party: Sun Dec 20, 6–9 pm at Fig. 19; DJ set by Tom DeLaney (say "DJ set", not "music by").
+- Caco's The Isle of the Dead 2026 is sold ("a New York collector" — never name the buyer). Shown as plain "Sold", no red dot.
+- Ben & Meredith talk title: "Paintings in Dialogue: Artist Conversation".
+- Don't alter L's artwork photo colors; leave artist name "L" as is.
+- No apartment photos in anything for this show. No arches/"AI-trend" motifs.
+- Tone: confident, not salesy ("work information and availability by inquiry").
+- In the gallery: two site pages (Opening night — layout M; Talks & gatherings), plus in-the-gallery.html.
+- Installation views: Doug's door (clean shot) is 1/4.
