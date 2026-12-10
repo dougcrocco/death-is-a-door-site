@@ -39,5 +39,5 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - 7 × 10 in, light interior, black cover/back. Spreads: Funeral Flowers (III) and Doug's door install.
 - **The flip-through** — private Claude artifact for paging through the book like a real book:
   https://claude.ai/artifact/JK6kFvFWGcoMkfKKpLaDTc (slug 8c32493b-749d-42f3-916a-bde8d19074ef).
-  Built from page JPEGs (pages/p01–p52.jpg) rendered from book.html. Whenever the book changes, re-render the pages and republish it.
+  Built from page JPEGs (pages/p01–p54.jpg; set N in index.html) rendered from book.html. Whenever the book changes, re-render the pages and republish it.
 - Still needed: high-res images from artists, epigraph author, colophon blanks ([photographer], [designer], [printer], edition), print bleed + wraparound cover.
