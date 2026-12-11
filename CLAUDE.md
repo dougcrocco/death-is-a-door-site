@@ -50,5 +50,5 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - Book is 84 pp; keep the total a multiple of 4 and spreads on even/odd pairs (renumber with folios after any insert).
 - Photographer's originals (CC JASPER####.jpg, ~8000px) live on Doug's Mac in ~/Desktop/resize (pull via the device bridge, never via chat uploads — chat shrinks to 2576px). Web masters (≤4000px) in art/install-pro/ (cc####.jpg = rooms, work-*.jpg = cropped works). For print export, swap back to the originals.
 - Srijon Chowdhury Moth: art/srijon-chowdhury-moth-2026-v3.jpg is a careful 2x Lanczos + light unsharp of v2 (Doug did not want to ask Srijon); ~540 dpi at plate size, no AI upscaling on artworks.
-- L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg); a pro shot exists (CC JASPER1341) — ask before using.
+- L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg; the book uses l-spell-for-blue-light-222d-alignment-2x.jpg, a 2x resize + light sharpen with colours unchanged); a pro shot exists (CC JASPER1341) — ask before using.
 - Still needed: high-res images for works without a pro shot (Crocco incl. cover, unitedfutures, Cowan, Swanson, Gutierrez, Lindeman, Curwood; opening-night photo), colophon blanks ([photographer], [designer], [printer], edition), print bleed + wraparound cover.
