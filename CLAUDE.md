@@ -46,4 +46,4 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - Book is 80 pp; keep the total a multiple of 4 and spreads on even/odd pairs (renumber with folios after any insert).
 - Photographer's originals (CC JASPER####.jpg, ~8000px) live on Doug's Mac in ~/Desktop/resize (pull via the device bridge, never via chat uploads — chat shrinks to 2576px). Web masters (≤4000px) in art/install-pro/ (cc####.jpg = rooms, work-*.jpg = cropped works). For print export, swap back to the originals.
 - L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg); a pro shot exists (CC JASPER1341) — ask before using.
-- Still needed: high-res images for works without a pro shot (Crocco, unitedfutures, Cowan, Swanson, Gutierrez, Lindeman, Curwood, Chowdhury), epigraph author, colophon blanks ([photographer], [designer], [printer], edition), print bleed + wraparound cover.
+- Still needed: high-res images for works without a pro shot (Crocco, unitedfutures, Cowan, Swanson, Gutierrez, Lindeman, Curwood, Chowdhury), colophon blanks ([photographer], [designer], [printer], edition), print bleed + wraparound cover.
