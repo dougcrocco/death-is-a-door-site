@@ -53,6 +53,9 @@
   input[type=range]{width:min(42vw,420px);accent-color:var(--teal)}
   #where{min-width:120px;text-align:center;text-transform:uppercase}
   .hint{pointer-events:none;position:fixed;bottom:70px;left:0;right:0;text-align:center;font:10px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#5c574f;text-transform:uppercase;transition:opacity 1s}
+  #spin{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--teal);opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
+  #spin.on{opacity:.8;animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.8);opacity:.3}}
   @media (max-width:600px){header{font-size:9px;letter-spacing:.12em;padding:10px 12px} #mode{display:none} input[type=range]{width:34vw}}
 </style>
 </head>
@@ -76,14 +79,25 @@
 <script>
 (function(){
   var N=68, ASPECT=7/10, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
-  var imgs={}; for(var n=1;n<=N;n++){var im=new Image();im.src=src(n);imgs[n]=im;}
+  var imgs={}, loaded={}, queue=[], active=0, MAXC=4;
+  // load pages nearest the reader first, a few at a time, instead of all 68 at once
+  function want(n){ if(n<1||n>N||imgs[n]) return; var im=new Image(); im.decoding='async'; imgs[n]=im; queue.push([n,im]); }
+  function pump(){ while(active<MAXC && queue.length){ var it=queue.shift(), n=it[0], im=it[1]; active++;
+      (function(n,im){ im.onload=im.onerror=function(){ active--; loaded[n]=true;
+        (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){ im._ready=true; }); pump(); };
+        im.src=src(n); })(n,im); } }
+  function around(p){ // p = first page number of the current view
+    var order=[]; for(var d=0; d<=N; d++){ order.push(p+d); if(d) order.push(p-d); }
+    // move already-queued but not started pages to match the new order
+    queue.sort(function(a,b){ return Math.abs(a[0]-p)-Math.abs(b[0]-p); });
+    order.forEach(want); queue.sort(function(a,b){ return Math.abs(a[0]-p)-Math.abs(b[0]-p); }); pump(); }
   var book=document.getElementById('book'),L=document.getElementById('L'),R=document.getElementById('R');
   var slider=document.getElementById('slider'),where=document.getElementById('where');
   var single=false, pos=0, busy=false;   // pos = spread index (double) or page index-1 (single)
   function spreads(){return Math.floor(N/2)+1}
   function left(k){return k===0?null:2*k} function right(k){return 2*k+1<=N?2*k+1:null}
   function max(){return single?N-1:spreads()-1}
-  function tag(n){return n?'<img src="'+src(n)+'" alt="Page '+n+'">':''}
+  function tag(n){return n?'<img src="'+src(n)+'" alt="Page '+n+'" decoding="sync">':''}
   function layout(){
     var vw=window.innerWidth, vh=window.innerHeight-134;
     single = vw<760 || vw/vh<1.05; document.body.classList.toggle('single',single);
@@ -111,17 +125,24 @@
     document.getElementById('next').disabled = pos>=max();
   }
   var pending=0;
-  function ready(n){var im=imgs[n]; if(!n||!im) return Promise.resolve(); if(im.decode) return im.decode().catch(function(){}); return Promise.resolve();}
+  function ready(n){ if(!n) return Promise.resolve(); want(n); var im=imgs[n];
+    return new Promise(function(res){ (function chk(){ if(im._ready) return res(); if(loaded[n]&&!im.decode) return res(); setTimeout(chk,40); })(); }); }
+  var spin=document.createElement('div'); spin.id='spin'; document.body.appendChild(spin);
   function turn(dir){
     var to=pos+dir; if(to<0||to>max()) return;
     if(busy){ pending=dir; return; }
     hideHint();
-    if(single){ busy=true; var cur=R.querySelector('img');
-      R.style.transition='opacity .22s ease'; R.style.opacity='0';
-      setTimeout(function(){ pos=to; render(); R.style.opacity='1'; setTimeout(function(){busy=false; next();},230); },220); return; }
+    if(single){ busy=true; around(to+1);
+      var st1=setTimeout(function(){spin.className='on'},160);
+      Promise.race([ready(to+1), new Promise(function(r){setTimeout(r,4000)})]).then(function(){ clearTimeout(st1); spin.className='';
+        R.style.transition='opacity .22s ease'; R.style.opacity='0';
+        setTimeout(function(){ pos=to; render(); R.style.opacity='1'; setTimeout(function(){busy=false; next();},230); },220); }); return; }
     busy=true;
     var front = dir>0 ? right(pos) : left(pos), backp = dir>0 ? left(to) : right(to), under = dir>0 ? right(to) : left(to);
-    Promise.race([Promise.all([ready(front),ready(backp),ready(under)]), new Promise(function(r){setTimeout(r,250)})]).then(function(){
+    around(dir>0?(right(to)||N):(left(to)||1));
+    var st=setTimeout(function(){spin.className='on'},160);
+    Promise.race([Promise.all([ready(front),ready(backp),ready(under)]), new Promise(function(r){setTimeout(r,4000)})]).then(function(){
+      clearTimeout(st); spin.className='';
       var leaf=document.createElement('div'); leaf.className='leaf '+(dir>0?'fwd':'back');
       var gF = dir>0 ? 'linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.28))' : 'linear-gradient(270deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.28))';
       var gB = dir>0 ? 'linear-gradient(270deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.28))' : 'linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.28))';
@@ -152,7 +173,7 @@
   function hideHint(){var h=document.getElementById('hint'); if(h) h.style.opacity=0;}
   document.getElementById('prev').onclick=function(){turn(-1)};
   document.getElementById('next').onclick=function(){turn(1)};
-  slider.oninput=function(){ if(busy) return; pos=+slider.value; hideHint(); render(); };
+  slider.oninput=function(){ if(busy) return; pos=+slider.value; hideHint(); around(single?pos+1:(left(pos)||1)); render(); };
   document.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();turn(1)}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1)}
@@ -179,7 +200,7 @@
     var page = single ? pos+1 : (left(pos)||right(pos));
     layout(); pos = single ? page-1 : Math.floor(page/2); render();
   });
-  layout(); render();
+  layout(); render(); around(1);
 })();
 </script>
 </body>
