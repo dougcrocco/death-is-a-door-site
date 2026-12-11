@@ -46,7 +46,7 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - Back cover: currently Pandele Radu's Down the River full bleed (cropped tall; essay opening line + Big Pictures LA × CC Jasper over a dark fade, 'Cover: Pandele Radu' credit). Previous black back cover with blurb + artist list is in git history. Doug is still deciding whether to keep Radu on the back cover too.
 - Endpapers: front = detail of Ellen Hanson's Funeral Flowers (art/book-endpaper-front-flowers.jpg), back = star field from Goering's Metamorphosis (art/book-endpaper-back-stars.jpg) — not the door again (door already on cover, plate I, install spread, opening night). Both cut from web masters; swap to originals for print.
 - Type: folios 7.5pt #8a8377; small mono captions bumped +0.5pt and darkened to #5a544a so they hold up in print.
-- Back matter: checklist (78–79), Acknowledgments 'With thanks' (80; [photographer] and [names] still to fill), blank (81), colophon (82), back endpaper (83), back cover (84).
+- Back matter: checklist (78–79), Acknowledgments 'With thanks' (80; Doug removed the photographer/installer thanks), blank (81), colophon (82), back endpaper (83), back cover (84).
 - Book is 84 pp; keep the total a multiple of 4 and spreads on even/odd pairs (renumber with folios after any insert).
 - Photographer's originals (CC JASPER####.jpg, ~8000px) live on Doug's Mac in ~/Desktop/resize (pull via the device bridge, never via chat uploads — chat shrinks to 2576px). Web masters (≤4000px) in art/install-pro/ (cc####.jpg = rooms, work-*.jpg = cropped works). For print export, swap back to the originals.
 - L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg); a pro shot exists (CC JASPER1341) — ask before using.
