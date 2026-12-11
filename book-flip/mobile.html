@@ -61,19 +61,19 @@
   <span class="r"><span id="where">p. 1</span><button id="tocb">Contents</button></span>
 </header>
 <main id="feed">
-  <div class="intro">The exhibition catalogue, 80 pages. Scroll to read; tap any page or spread to see it large.
+  <div class="intro">The exhibition catalogue, 84 pages. Scroll to read; tap any page or spread to see it large.
     <small>7 × 10 in · CC Jasper, New York · Nov 12 – Dec 20, 2026<br><a href="index.html?flip=1">Prefer to turn pages? Open the book view →</a></small></div>
 </main>
 <nav id="toc" aria-label="Contents"><button class="x" id="tocx">Close</button><h2>Contents</h2><div id="tocl"></div></nav>
 <div id="lb" role="dialog" aria-label="Page view"><div class="bar"><span id="lbt"></span><button id="lbx">Close</button></div><div class="sc" id="lbs"><div class="in" id="lbi"></div></div><div class="hint" id="lbh">Pinch to zoom · swipe to pan</div></div>
 <script>
 (function(){
-  var N=80, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
+  var N=84, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
   // pages that print as one picture across two pages
-  var SPREADS=[16,20,34,56,58,60,62];
-  var SECTIONS={1:'Cover',5:'Curatorial statement',6:'One · The closed door',12:'Two · The crossing',18:'Three · Those left at the threshold',
-    26:'Four · Ripeness and time',32:'Five · The struggle at the door',40:'Six · Vessels, stairs and shrines',48:'Seven · The dark night',
-    54:'Installation views',66:'Opening night',68:'The artists',75:'Listen',76:'Checklist',78:'Colophon'};
+  var SPREADS=[16,22,36,58,60,62,64];
+  var SECTIONS={1:'Cover',5:'Curatorial statement',6:'One · The closed door',12:'Two · The crossing',20:'Three · Those left at the threshold',
+    28:'Four · Ripeness and time',34:'Five · The struggle at the door',42:'Six · Vessels, stairs and shrines',50:'Seven · The dark night',
+    56:'Installation views',68:'Opening night',70:'The artists',77:'Listen',78:'Checklist',80:'Acknowledgments',82:'Colophon'};
   var feed=document.getElementById('feed'), tocl=document.getElementById('tocl');
   function img(n,eager){return '<img class="pg" src="'+src(n)+'" alt="Page '+n+'" width="985" height="1405"'+(eager?'':' loading="lazy"')+' decoding="async">'}
   var html='';
@@ -90,7 +90,7 @@
   feed.insertAdjacentHTML('beforeend',html);
 
   // contents
-  var chapters=[6,12,18,26,32,40,48];
+  var chapters=[6,12,20,28,34,42,50];
   Object.keys(SECTIONS).forEach(function(k){
     var t=SECTIONS[k]; var a=document.createElement('a'); a.href='#s'+k;
     if(chapters.indexOf(+k)>=0) a.className='ch';

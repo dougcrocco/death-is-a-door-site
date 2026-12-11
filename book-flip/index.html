@@ -65,7 +65,7 @@
 </style>
 </head>
 <body>
-<header><span><b>Death Is a Door</b> &nbsp;·&nbsp; Exhibition catalogue</span><span style="display:flex;gap:14px;align-items:center;"><span id="mode">7 × 10 in · 80 pages</span><button id="fs" aria-label="Full screen" style="padding:6px 10px;white-space:nowrap;">⤢ Full screen</button></span></header>
+<header><span><b>Death Is a Door</b> &nbsp;·&nbsp; Exhibition catalogue</span><span style="display:flex;gap:14px;align-items:center;"><span id="mode">7 × 10 in · 84 pages</span><button id="fs" aria-label="Full screen" style="padding:6px 10px;white-space:nowrap;">⤢ Full screen</button></span></header>
 <div id="stage">
   <div id="book">
     <div class="half" id="L"></div>
@@ -83,7 +83,7 @@
 </footer>
 <script>
 (function(){
-  var N=80, ASPECT=7/10, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
+  var N=84, ASPECT=7/10, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
   var imgs={}, loaded={}, queue=[], active=0, MAXC=4;
   // load pages nearest the reader first, a few at a time, instead of all of them at once
   function want(n){ if(n<1||n>N||imgs[n]) return; var im=new Image(); im.decoding='async'; imgs[n]=im; queue.push([n,im]); }
