@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Death Is a Door — Catalogue</title>
+<meta name="description" content="The exhibition catalogue for Death Is a Door, curated by Doug Crocco. Big Pictures LA × CC Jasper, New York, November 12 – December 20, 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Death Is a Door — Exhibition catalogue">
+<meta property="og:description" content="Curated by Doug Crocco. Big Pictures LA × CC Jasper, New York · Nov 12 – Dec 20, 2026.">
+<meta property="og:image" content="https://dougcrocco.github.io/death-is-a-door-site/book-flip/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161513">
+<style>
+  :root{--bg:#161513;--ink:#e9e3d6;--mute:#8f887c;--teal:#7fa39b;--line:rgba(233,227,214,.14)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(22,21,19,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);font:10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  header b{color:var(--ink);font-weight:400}
+  header .r{display:flex;align-items:center;gap:12px}
+  #where{min-width:62px;text-align:right}
+  button{background:none;border:1px solid rgba(233,227,214,.28);color:var(--ink);font:inherit;letter-spacing:.14em;text-transform:uppercase;padding:8px 11px;border-radius:2px}
+  main{padding:18px 12px calc(40px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+  .intro{margin:6px 4px 22px;font-size:15px;line-height:1.5;color:#cfc8ba}
+  .intro small{display:block;margin-top:8px;font:10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .intro a{color:var(--teal)}
+  .sec{margin:34px 4px 12px;font:10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+  figure{margin:0 0 18px;scroll-margin-top:64px}
+  .pg{display:block;width:100%;height:auto;aspect-ratio:985/1405;background:#2a2825;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  .spread{display:flex;gap:0;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  .spread img{display:block;width:50%;height:auto;aspect-ratio:985/1405;background:#2a2825}
+  .spread img+img{box-shadow:inset 8px 0 10px -8px rgba(0,0,0,.25)}
+  figcaption{display:flex;justify-content:space-between;margin-top:7px;font:9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6f695f;text-transform:uppercase}
+  figcaption .tap{color:var(--teal)}
+  /* contents */
+  #toc{position:fixed;inset:0;z-index:40;background:#0e0d0c;display:none;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 22px 40px}
+  #toc.on{display:block}
+  #toc h2{margin:6px 0 18px;font-weight:400;font-style:italic;font-size:26px}
+  #toc a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px}
+  #toc a span{font:11px/1.9 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.1em;white-space:nowrap}
+  #toc a.ch{padding-left:14px;font-size:16px;font-style:italic;color:#d8d1c3}
+  #toc .x{float:right}
+  /* full-screen view of a spread or page */
+  #lb{position:fixed;inset:0;z-index:30;background:#0b0a09;display:none;flex-direction:column}
+  #lb.on{display:flex}
+  #lb .bar{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  #lb .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center}
+  #lb .sc .in{display:flex;margin:auto}
+  #lb img{display:block;height:auto}
+  .hint{text-align:center;font:9.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#5c574f;padding:6px 0 calc(12px + env(safe-area-inset-bottom))}
+  footer{text-align:center;margin:30px 0 10px;font:10px/1.8 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <span><b>Death Is a Door</b></span>
+  <span class="r"><span id="where">p. 1</span><button id="tocb">Contents</button></span>
+</header>
+<main id="feed">
+  <div class="intro">The exhibition catalogue, 80 pages. Scroll to read; tap any page or spread to see it large.
+    <small>7 × 10 in · CC Jasper, New York · Nov 12 – Dec 20, 2026<br><a href="index.html?flip=1">Prefer to turn pages? Open the book view →</a></small></div>
+</main>
+<nav id="toc" aria-label="Contents"><button class="x" id="tocx">Close</button><h2>Contents</h2><div id="tocl"></div></nav>
+<div id="lb" role="dialog" aria-label="Page view"><div class="bar"><span id="lbt"></span><button id="lbx">Close</button></div><div class="sc" id="lbs"><div class="in" id="lbi"></div></div><div class="hint" id="lbh">Pinch to zoom · swipe to pan</div></div>
+<script>
+(function(){
+  var N=80, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
+  // pages that print as one picture across two pages
+  var SPREADS=[20,34,54,56,58,60];
+  var SECTIONS={1:'Cover',5:'Curatorial statement',6:'One · The closed door',12:'Two · The crossing',18:'Three · Those left at the threshold',
+    26:'Four · Ripeness and time',32:'Five · The struggle at the door',40:'Six · Vessels, stairs and shrines',48:'Seven · The dark night',
+    54:'Installation views',66:'Opening night',68:'The artists',75:'Listen',76:'Checklist',78:'Colophon'};
+  var feed=document.getElementById('feed'), tocl=document.getElementById('tocl');
+  function img(n,eager){return '<img class="pg" src="'+src(n)+'" alt="Page '+n+'" width="985" height="1405"'+(eager?'':' loading="lazy"')+' decoding="async">'}
+  var html='';
+  for(var n=1;n<=N;n++){
+    if(SECTIONS[n]) html+='<div class="sec" id="s'+n+'">'+SECTIONS[n]+'</div>';
+    if(SPREADS.indexOf(n)>=0){
+      html+='<figure id="p'+n+'" data-p="'+n+'" data-spread="1"><div class="spread">'+img(n).replace('class="pg" ','')+img(n+1).replace('class="pg" ','')+'</div>'
+          +'<figcaption><span>Pages '+n+'–'+(n+1)+'</span><span class="tap">Tap to open spread</span></figcaption></figure>';
+      n++; continue;
+    }
+    html+='<figure id="p'+n+'" data-p="'+n+'">'+img(n,n<=2)+'<figcaption><span>Page '+n+'</span></figcaption></figure>';
+  }
+  html+='<footer>Death Is a Door · Curated by Doug Crocco<br>Big Pictures LA × CC Jasper<br><br><a href="index.html?flip=1">Open the book view</a></footer>';
+  feed.insertAdjacentHTML('beforeend',html);
+
+  // contents
+  var chapters=[6,12,18,26,32,40,48];
+  Object.keys(SECTIONS).forEach(function(k){
+    var t=SECTIONS[k]; var a=document.createElement('a'); a.href='#s'+k;
+    if(chapters.indexOf(+k)>=0) a.className='ch';
+    a.innerHTML=t+'<span>p. '+k+'</span>';
+    a.onclick=function(e){e.preventDefault(); toc(false); document.getElementById('s'+k).scrollIntoView({behavior:'smooth'});};
+    tocl.appendChild(a);
+  });
+  var T=document.getElementById('toc');
+  function toc(on){T.classList.toggle('on',on); document.body.style.overflow=on?'hidden':'';}
+  document.getElementById('tocb').onclick=function(){toc(true)};
+  document.getElementById('tocx').onclick=function(){toc(false)};
+
+  // page counter
+  var where=document.getElementById('where');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=+e.target.dataset.p; where.textContent='p. '+p+(e.target.dataset.spread?'–'+(p+1):''); } }); },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('figure').forEach(function(f){io.observe(f)});
+  }
+
+  // tap to view large: spreads open at full height so you pan across them
+  var lb=document.getElementById('lb'), lbi=document.getElementById('lbi'), lbs=document.getElementById('lbs'), lbt=document.getElementById('lbt');
+  function open(f){
+    var p=+f.dataset.p, sp=!!f.dataset.spread, vw=innerWidth, vh=innerHeight-110;
+    var h=sp? Math.max(vh, vw*1405/985*0.9) : Math.min(vh*1.0, vw*1405/985);
+    h=Math.min(h, sp? 1405 : 1405); var w=h*985/1405;
+    lbi.innerHTML=(sp?[p,p+1]:[p]).map(function(n){return '<img src="'+src(n)+'" style="width:'+w+'px" alt="Page '+n+'">'}).join('');
+    lbt.textContent=sp?'Pages '+p+'–'+(p+1):'Page '+p;
+    document.getElementById('lbh').textContent=sp?'Swipe to pan across the spread · pinch to zoom':'Pinch to zoom';
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+    if(sp){ lbs.scrollLeft=0; }
+  }
+  function close(){lb.classList.remove('on'); document.body.style.overflow=''; lbi.innerHTML='';}
+  document.getElementById('lbx').onclick=close;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();toc(false);}});
+  feed.addEventListener('click',function(e){ var f=e.target.closest('figure'); if(f && e.target.tagName==='IMG') open(f); });
+  if(location.hash){ var t=document.querySelector(location.hash); if(t) setTimeout(function(){t.scrollIntoView()},50); }
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dougcrocco.github.io/death-is-a-door-site/book-flip/share.jpg">
 
+<script>
+// phones get the scrolling reader (mobile.html) unless they asked for the book view (?flip=1)
+(function(){try{var phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+ if(phone&&window.top===window&&!/[?&]flip=1/.test(location.search)) location.replace('mobile.html'+location.hash);}catch(e){}})();
+</script>
 <style>
   :root{--bg:#161513;--ink:#e9e3d6;--mute:#8f887c;--teal:#7fa39b}
   *{box-sizing:border-box}
