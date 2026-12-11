@@ -33,6 +33,7 @@
   .spread{display:flex;gap:0;box-shadow:0 10px 28px rgba(0,0,0,.45)}
   .spread img{display:block;width:50%;height:auto;aspect-ratio:985/1405;background:#2a2825}
   .spread img+img{box-shadow:inset 8px 0 10px -8px rgba(0,0,0,.25)}
+  figure.solo{max-width:62%;margin-left:auto;margin-right:auto}
   figcaption{display:flex;justify-content:space-between;margin-top:7px;font:9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6f695f;text-transform:uppercase}
   figcaption .tap{color:var(--teal)}
   /* contents */
@@ -61,7 +62,7 @@
   <span class="r"><span id="where">p. 1</span><button id="tocb">Contents</button></span>
 </header>
 <main id="feed">
-  <div class="intro">The exhibition catalogue, 84 pages. Scroll to read; tap any page or spread to see it large.
+  <div class="intro">The exhibition catalogue, 84 pages. Laid out like the open book — scroll through the spreads and tap one to see it large.
     <small>7 × 10 in · CC Jasper, New York · Nov 12 – Dec 20, 2026<br><a href="index.html?flip=1">Prefer to turn pages? Open the book view →</a></small></div>
 </main>
 <nav id="toc" aria-label="Contents"><button class="x" id="tocx">Close</button><h2>Contents</h2><div id="tocl"></div></nav>
@@ -77,15 +78,19 @@
   var feed=document.getElementById('feed'), tocl=document.getElementById('tocl');
   function img(n,eager){return '<img class="pg" src="'+src(n)+'" alt="Page '+n+'" width="985" height="1405"'+(eager?'':' loading="lazy"')+' decoding="async">'}
   var html='';
-  for(var n=1;n<=N;n++){
-    if(SECTIONS[n]) html+='<div class="sec" id="s'+n+'">'+SECTIONS[n]+'</div>';
-    if(SPREADS.indexOf(n)>=0){
-      html+='<figure id="p'+n+'" data-p="'+n+'" data-spread="1"><div class="spread">'+img(n).replace('class="pg" ','')+img(n+1).replace('class="pg" ','')+'</div>'
-          +'<figcaption><span>Pages '+n+'–'+(n+1)+'</span><span class="tap">Tap to open spread</span></figcaption></figure>';
-      n++; continue;
-    }
-    html+='<figure id="p'+n+'" data-p="'+n+'">'+img(n,n<=2)+'<figcaption><span>Page '+n+'</span></figcaption></figure>';
+  // laid out like the open book: cover alone, then every left/right pair, back cover alone
+  function single(n,eager){
+    return '<figure id="p'+n+'" data-p="'+n+'" class="solo">'+img(n,eager)+'<figcaption><span>'+(n===1?'Cover':'Back cover')+'</span></figcaption></figure>';
   }
+  html+='<div class="sec" id="s1">'+SECTIONS[1]+'</div>'+single(1,true);
+  for(var n=2;n<N;n+=2){
+    if(SECTIONS[n]) html+='<div class="sec" id="s'+n+'">'+SECTIONS[n]+'</div>';
+    else if(SECTIONS[n+1]) html+='<div class="sec" id="s'+(n+1)+'">'+SECTIONS[n+1]+'</div>';
+    var wide=SPREADS.indexOf(n)>=0;
+    html+='<figure id="p'+n+'" data-p="'+n+'" data-spread="1"><div class="spread">'+img(n,n<=3).replace('class="pg" ','')+img(n+1,n<=3).replace('class="pg" ','')+'</div>'
+        +'<figcaption><span>Pages '+n+'–'+(n+1)+'</span><span class="tap">'+(wide?'Tap to open spread':'Tap to enlarge')+'</span></figcaption></figure>';
+  }
+  if(N%2===0) html+='<div class="sec" id="s'+N+'">Back cover</div>'+single(N,false);
   html+='<footer>Death Is a Door · Curated by Doug Crocco<br>Big Pictures LA × CC Jasper<br><br><a href="index.html?flip=1">Open the book view</a></footer>';
   feed.insertAdjacentHTML('beforeend',html);
 
