@@ -83,7 +83,7 @@
 </footer>
 <script>
 (function(){
-  var N=84, ASPECT=7/10, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
+  var N=86, ASPECT=7/10, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
   var imgs={}, loaded={}, queue=[], active=0, MAXC=4;
   // load pages nearest the reader first, a few at a time, instead of all of them at once
   function want(n){ if(n<1||n>N||imgs[n]) return; var im=new Image(); im.decoding='async'; imgs[n]=im; queue.push([n,im]); }
