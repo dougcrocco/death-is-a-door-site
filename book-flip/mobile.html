@@ -69,12 +69,12 @@
 <div id="lb" role="dialog" aria-label="Page view"><div class="bar"><span id="lbt"></span><button id="lbx">Close</button></div><div class="sc" id="lbs"><div class="in" id="lbi"></div></div><div class="hint" id="lbh">Pinch to zoom · swipe to pan</div></div>
 <script>
 (function(){
-  var N=86, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
+  var N=88, src=function(n){return 'pages/p'+(n<10?'0':'')+n+'.jpg'};
   // pages that print as one picture across two pages
-  var SPREADS=[14,18,24,38,60,62,64,66];
+  var SPREADS=[14,18,24,38,46,62,64,66,68];
   var SECTIONS={1:'Cover',5:'Curatorial statement',6:'One · The closed door',12:'Two · The crossing',22:'Three · Those left at the threshold',
-    30:'Four · Ripeness and time',36:'Five · The struggle at the door',44:'Six · Vessels, stairs and shrines',52:'Seven · The dark night',
-    58:'Installation views',70:'Opening night',72:'The artists',79:'Listen',80:'Checklist',82:'Acknowledgments',84:'Colophon'};
+    30:'Four · Ripeness and time',36:'Five · The struggle at the door',44:'Six · Vessels, stairs and shrines',54:'Seven · The dark night',
+    60:'Installation views',72:'Opening night',74:'The artists',81:'Listen',82:'Checklist',84:'Acknowledgments',86:'Colophon'};
   var feed=document.getElementById('feed'), tocl=document.getElementById('tocl');
   function img(n,eager){return '<img class="pg" src="'+src(n)+'" alt="Page '+n+'" width="985" height="1405"'+(eager?'':' loading="lazy"')+' decoding="async">'}
   var html='';
