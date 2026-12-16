@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen · Death Is a Door</title>
+<meta name="description" content="Talks, conversations and recordings from Death Is a Door, a group exhibition curated by Doug Crocco at CC Jasper, New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  /* ── Links: paste each real link between the quotes in the LINKS list below. Empty = shows "Coming soon". ── */
+  :root{--bg:#f4f1ea;--ink:#16150f;--body:#3a362f;--muted:#5a544a;--faint:#8a8377;--teal:#2b6a60;--rule:rgba(22,21,15,.16)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+  main{max-width:640px;margin:0 auto;padding:64px 24px 72px}
+  .kicker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(44px,9vw,64px);line-height:1;margin:14px 0 10px}
+  .meta{font-family:'Space Mono',monospace;font-size:12px;line-height:1.8;letter-spacing:.02em;color:var(--muted)}
+  .intro{font-size:18px;line-height:1.55;color:var(--body);margin:28px 0 0;text-wrap:pretty}
+  h2{font-family:'Space Mono',monospace;font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin:52px 0 6px}
+  ul{list-style:none;margin:0;padding:0}
+  li{border-top:1px solid var(--rule);padding:18px 0}
+  li:last-child{border-bottom:1px solid var(--rule)}
+  .date{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .who{font-size:17px;color:var(--ink);margin-top:6px}
+  .title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;line-height:1.2;margin-top:2px}
+  .links{margin-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+  .links a,.links span{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(43,106,96,.35)}
+  a:hover{border-bottom-color:var(--teal)}
+  .soon{color:var(--faint)}
+  .more a{display:block;border:0;padding:16px 0;border-top:1px solid var(--rule);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--ink)}
+  .more a:last-child{border-bottom:1px solid var(--rule)}
+  .more a span{float:right;font-family:'Space Mono',monospace;font-style:normal;font-size:12px;color:var(--teal);padding-top:8px}
+  footer{margin-top:56px;font-family:'Space Mono',monospace;font-size:11px;line-height:1.8;color:var(--faint)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Listen</div>
+  <h1>Death Is a Door</h1>
+  <div class="meta">A group exhibition curated by Doug Crocco<br>Big Pictures LA × CC Jasper · 131 Chrystie Street, New York<br>November 12 – December 20, 2026</div>
+  <p class="intro">Talks, conversations and recordings from the exhibition, gathered in one place.</p>
+
+  <h2>Talks &amp; gatherings</h2>
+  <ul id="talks"></ul>
+
+  <h2>Podcast</h2>
+  <ul id="pods"></ul>
+
+  <h2>The exhibition</h2>
+  <nav class="more">
+    <a href="https://dougcrocco.github.io/death-is-a-door-site/">See the exhibition <span>→</span></a>
+    <a href="https://dougcrocco.github.io/death-is-a-door-site/catalogue/">Page through the catalogue <span>→</span></a>
+    <a href="https://dougcrocco.github.io/death-is-a-door-site/in-the-gallery.html">Moments from the gallery <span>→</span></a>
+  </nav>
+
+  <footer>Death Is a Door · Curated by Doug Crocco<br>A collaboration between Big Pictures LA and CC Jasper</footer>
+</main>
+<script>
+/* ── EDIT HERE: paste each link between the quotes. Leave "" for "Coming soon". ── */
+var TALKS = [
+  { date:"Nov 14, 2026", who:"Caco Peguero (unitedfutures)", title:"Some Cultural Symbols & Combinatorics",
+    video:"", podcast:"" },
+  { date:"Nov 14, 2026", who:"Megan Lindeman with Silverlake Scent Club", title:"Olfactory Gathering",
+    video:"", podcast:"" },
+  { date:"Nov 21, 2026", who:"Benjamin Cowan & Meredith Sellers", title:"Paintings in Dialogue: Artist Conversation",
+    video:"", podcast:"" }
+];
+var PODS = [
+  { date:"Podcast", who:"Doug Crocco", title:"More Light", listen:"" }
+];
+/* ───────────────────────────────────────────────────────────────── */
+function link(url, label){ return url ? '<a href="'+url+'" target="_blank" rel="noopener">'+label+' →</a>' : '<span class="soon">'+label+' · coming soon</span>'; }
+function item(d, who, title, links){ return '<li><div class="date">'+d+'</div><div class="who">'+who+'</div><div class="title">'+title+'</div><div class="links">'+links+'</div></li>'; }
+document.getElementById('talks').innerHTML = TALKS.map(function(t){ return item(t.date, t.who, t.title, link(t.video,'Watch')+link(t.podcast,'Listen')); }).join('');
+document.getElementById('pods').innerHTML = PODS.map(function(p){ return item(p.date, p.who+' on', p.title, link(p.listen,'Listen')); }).join('');
+</script>
+</body>
+</html>
