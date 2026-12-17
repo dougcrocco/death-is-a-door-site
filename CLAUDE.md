@@ -26,6 +26,9 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - Email images live at email/art/ on the site; Brevo HTML uses absolute URLs to them.
 - Reminder still needs: real YouTube + podcast links for the three talks (#YOUTUBE-… / #PODCAST-… placeholders) and Doug's More Light episode link.
 
+## Outreach log
+- Dec 16 (sent 06:08 UTC Dec 17) via the DIAD mailer (from 'CC Jasper', CC s@/gallery@/doug@, reply-to doug@allart.la), Doug approved: catalogue + closing-party email to joanna@astropop.com, artseen@brooklynrail.org (attn Ann McCoy), tips@hyperallergic.com (attn Lakshmi Rivera Amin), staff@twocoatsofpaint.com, etty@artspiel.org, jason@nyartconsultant.com, sarah@exhibitsinnewyork.com, editorial@artcritical.com, listings@artcritical.com (listing), info@cultbytes.com, plasternyc@gmail.com, lotero3@fordham.edu, Jerry.Saltz@gmail.com, info@bombsite.com. Not yet ticked in the Press tracker (needs sign-in). Art advisors list not built yet. Doug: Caco stand-in pages stay; swap as his frames arrive.
+
 ## Decisions / preferences to respect
 - Closing party: Sun Dec 20, 6–9 pm at Fig. 19; DJ set by Tom DeLaney (say "DJ set", not "music by").
 - Caco's The Isle of the Dead 2026 is sold ("a New York collector" — never name the buyer). Shown as plain "Sold", no red dot.
