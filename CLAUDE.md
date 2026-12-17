@@ -66,6 +66,7 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 - L's piece: keep Doug's chosen photo (l-spell-for-blue-light-222d-alignment.jpg; the book uses l-spell-for-blue-light-222d-alignment-2x.jpg, a 2x resize + light sharpen with colours unchanged); a pro shot exists (CC JASPER1341) — ask before using.
 - Still needed: high-res images for works without a pro shot (unitedfutures, Swanson, Lindeman, Curwood; opening-night photo — Gutierrez done Dec 15), colophon: Design: Doug Crocco (Doug designed it); no printer line — print on demand; installation photographer = Wade Oates (Dec 16; he also showed in CC Jasper's "Whatever Happened to Gary Cooper?", Jul–Sep 2026) — colophon filled; and thanked on p90 ("To Wade Oates, for photographing the installation.", before the memorial line); 'First edition, 2026', print bleed + wraparound cover.
 - unitedfutures is always all lowercase (Doug, Dec 16), even at the start of a sentence — fixed in book.html, bios.html, bios.dc.html.
+- Back cover p94 (Dec 16): quote breaks after the dash ('…of the living —' / 'a frame we build…'), deeper text-shadow; publisher line top 1.5in (was 1.62) so 'New York · 2026' clears the rock, deeper shadow.
 - p91 colophon has its folio (Dec 16, Doug: add).
 - p90 thanks opens 'First, to my fellow artists in Death Is a Door' (Dec 16 — was 'the fourteen artists' but lists 13; Doug is the 14th).
 - p90 'With thanks' block is bottom-aligned (label margin-top:auto) so its last line sits level with the colophon on p91 (Doug, Dec 16, option A).
