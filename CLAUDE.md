@@ -10,6 +10,7 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
   https://claude.ai/artifact/7BCmYAJes16yLwxy8uQYCH (slug 32038599-a84c-44f7-bc27-f0f1c6895da2).
   Built from this repo + `preview-shim.js` (fakes sign-in, serves `didad-snapshot.json`, blocks all writes/sends).
   Whenever a team page changes, republish it there too. "Refresh the Team Preview" = re-fetch the shared store snapshot and republish.
+  The preview's index.html (public site) has a fixed 'Team pages · Desk →' button (bottom-right, id tp-team-link) linking team.html — preview-only, not on the real site; keep it when rebuilding the preview index (Dec 16).
   Doug can't type in the built-in browser pane, so use the Team Preview or screenshots to show team-page changes.
 
 ## How things work
