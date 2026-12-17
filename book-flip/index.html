@@ -14,6 +14,9 @@
 <meta name="twitter:image" content="https://dougcrocco.github.io/death-is-a-door-site/book-flip/share.jpg">
 
 <script>
+var SAF=/^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(navigator.userAgent); var PZ=SAF?'perspective(1700px) translateZ(1px) ':'';
+if(SAF) document.documentElement.classList.add('saf');
+
 // phones get the scrolling reader (mobile.html) unless they asked for the book view (?flip=1)
 (function(){try{var phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
  if(phone&&window.top===window&&!/[?&]flip=1/.test(location.search)) location.replace('mobile.html'+location.hash);}catch(e){}})();
@@ -41,6 +44,9 @@
   .leaf.back{left:0;transform-origin:right center}
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
   .face.b{transform:rotateY(180deg)}
+  /* Safari: own perspective on the leaf, stronger shading */
+  .saf #stage{perspective:none} .saf #book{transform-style:flat}
+  .saf .face .shade{mix-blend-mode:normal}
   .face .shade{position:absolute;inset:0;pointer-events:none;opacity:0}
   .face{background:#f4f1ea;box-shadow:0 0 18px rgba(0,0,0,.18)}
   .hot{position:absolute;top:0;bottom:0;width:50%;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center}
@@ -65,7 +71,7 @@
 </style>
 </head>
 <body>
-<header><span><b>Death Is a Door</b> &nbsp;·&nbsp; Exhibition catalogue</span><span style="display:flex;gap:14px;align-items:center;"><span id="mode">7 × 10 in · 84 pages</span><button id="fs" aria-label="Full screen" style="padding:6px 10px;white-space:nowrap;">⤢ Full screen</button></span></header>
+<header><span><b>Death Is a Door</b> &nbsp;·&nbsp; Exhibition catalogue</span><span style="display:flex;gap:14px;align-items:center;"><span id="mode">7 × 10 in · 94 pages</span><button id="fs" aria-label="Full screen" style="padding:6px 10px;white-space:nowrap;">⤢ Full screen</button></span></header>
 <div id="stage">
   <div id="book">
     <div class="half" id="L"></div>
@@ -158,14 +164,14 @@
       var cast=side.querySelector('.cast');
       var l2=left(to), r2=right(to);
       var shF=leaf.querySelector('.f .shade'), shB=leaf.querySelector('.b .shade');
-      leaf.getBoundingClientRect(); // commit start state
+      leaf.style.transform=PZ+'rotateY(0deg)'; leaf.getBoundingClientRect(); // commit start state
       var D=1000, E='cubic-bezier(.45,.05,.2,1)';
       leaf.style.transition='transform '+D+'ms '+E;
       shF.style.transition='opacity '+(D*0.5)+'ms ease-in';
       shB.style.transition='opacity '+(D*0.6)+'ms ease-out '+(D*0.4)+'ms';
       cast.style.transition='opacity '+D+'ms ease-out';
       requestAnimationFrame(function(){
-        leaf.style.transform='rotateY('+(dir>0?-180:180)+'deg)';
+        leaf.style.transform=PZ+'rotateY('+(dir>0?-180:180)+'deg)';
         shF.style.opacity='1'; shB.style.opacity='0'; cast.style.opacity='0';
         book.style.transform = !l2 ? 'translateX(-25%)' : (!r2 ? 'translateX(25%)' : 'none');
       });
