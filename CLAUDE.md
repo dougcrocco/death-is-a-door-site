@@ -38,6 +38,7 @@ Nov 12 – Dec 20, 2026. Director: Sienna (s@ccjasper.nyc). Gallery: gallery@ccj
 
 ## Do not email (unsubscribed)
 - laurenkim@alum.calarts.edu (Lauren Kim, Brevo list) — unsubscribed Dec 21; marked in outreach sheet row 775. Not yet removed in Brevo.
+- bob@piscesinc.com (Bob Fisher, collector, Baer list) — unsubscribed Dec 21; outreach sheet row 522.
 
 ## Decisions / preferences to respect
 - Doug's own door piece is a photograph (photo-based work) — so 'painting, sculpture, photography and moving image' is correct.
